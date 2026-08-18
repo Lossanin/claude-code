@@ -1,5 +1,13 @@
 __pycache__/
 *.pyc
 .venv/
-var/
 .pytest_cache/
+*.egg-info/
+.env
+
+# runtime data (see .env.example for how to point elsewhere)
+data/*
+!data/.gitkeep
+logs/*
+!logs/.gitkeep
+var/

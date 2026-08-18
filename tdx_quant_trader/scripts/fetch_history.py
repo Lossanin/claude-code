@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Fetch historical K-line data from TDX and store it locally.
+"""One-off data-prep script: fetch historical K-line data from TDX and
+store it locally. (Equivalent to `tdxquant fetch`, kept here as a
+standalone script per the scripts/ convention for data preparation.)
 
 Example:
     python scripts/fetch_history.py 600519 000001.SZ --freq D --total 2000
@@ -8,10 +10,11 @@ import argparse
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+_REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(_REPO_ROOT, "src"))
 
-from tdxquant.data.market_data import MarketDataClient
-from tdxquant.data.storage import Storage
+from tdxquant.memory.storage import Storage
+from tdxquant.tools.market_data import MarketDataClient
 
 
 def main():
