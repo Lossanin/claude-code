@@ -66,6 +66,7 @@ class Strategy(ABC):
 _STRATEGY_MODULES = {
     "ma_cross": ("tdxquant.agents.strategies.ma_cross", "MACrossStrategy"),
     "rsi_reversion": ("tdxquant.agents.strategies.rsi_reversion", "RSIReversionStrategy"),
+    "rps": ("tdxquant.agents.strategies.rps_strategy", "RPSStrategy"),
 }
 
 
